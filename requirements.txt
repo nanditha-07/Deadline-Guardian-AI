@@ -1,4 +1,4 @@
-Flask==3.0.3
-google-genai==0.1.1
-python-dotenv==1.0.1
-werkzeug==3.0.3
+Flask
+google-genai
+python-dotenv
+gunicorn
