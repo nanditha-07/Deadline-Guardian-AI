@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deadline Guardian AI — Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="workspace-container">
+        <header class="app-header">
+            <div class="brand">
+                <span class="brand-icon">✦</span>
+                <h1>Deadline <span class="accent-text">Guardian AI</span></h1>
+            </div>
+            <p class="tagline">Premium workspace engine for structured execution tracking.</p>
+        </header>
+
+        <div class="main-workspace-grid">
+            <aside class="workspace-sidebar">
+                <div class="premium-card">
+                    <h2 class="section-title">Project Configuration</h2>
+                    <form id="guardian-form">
+                        <div class="input-wrapper">
+                            <label for="task_name">Task Identifier</label>
+                            <input type="text" id="task_name" required placeholder="e.g., Core Engine Implementation">
+                        </div>
+
+                        <div class="input-row">
+                            <div class="input-wrapper">
+                                <label for="deadline">Target Deadline</label>
+                                <input type="date" id="deadline" required>
+                            </div>
+                            <div class="input-wrapper">
+                                <label for="hours_remaining">Est. Work Hours</label>
+                                <input type="number" id="hours_remaining" min="1" required placeholder="25">
+                            </div>
+                        </div>
+
+                        <div class="input-row">
+                            <div class="input-wrapper">
+                                <label for="difficulty">Task Complexity</label>
+                                <select id="difficulty">
+                                    <option value="Easy">Low Friction (Easy)</option>
+                                    <option value="Medium" selected>Standard Push (Medium)</option>
+                                    <option value="Hard">High Cognition (Hard)</option>
+                                </select>
+                            </div>
+                            <div class="input-wrapper">
+                                <label for="progress">Current Baseline</label>
+                                <select id="progress">
+                                    <option value="Not Started" selected>Not Started</option>
+                                    <option value="Started">Started</option>
+                                    <option value="Half Done">Half Done</option>
+                                    <option value="Almost Finished">Almost Finished</option>
+                                    <option value="Completed">Completed</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <button type="submit" id="submit-btn" class="action-btn">
+                            <span id="btn-text">Analyze Parameters</span>
+                            <div class="loader hidden" id="btn-loader"></div>
+                        </button>
+                    </form>
+                </div>
+            </aside>
+
+            <main id="dashboard-output" class="dashboard-core hidden">
+                
+                <div class="dashboard-top-row">
+                    <section class="premium-card core-report-card">
+                        <div class="card-header-row">
+                            <h2 class="section-title">Guardian Operational Report</h2>
+                            <span id="badge-status" class="status-indicator-badge status-healthy">Healthy</span>
+                        </div>
+                        
+                        <div class="metrics-workspace-grid">
+                            <div class="metric-block-item">
+                                <span class="metric-label">Days Remaining</span>
+                                <span class="metric-value-large" id="val-days-left">-</span>
+                            </div>
+                            <div class="metric-block-item">
+                                <span class="metric-label">Hours Remaining</span>
+                                <span class="metric-value-large" id="val-hours-left">-</span>
+                            </div>
+                            <div class="metric-block-item">
+                                <span class="metric-label">Daily Target</span>
+                                <div class="metric-combined">
+                                    <span class="metric-value-large" id="val-daily-hours">-</span>
+                                    <span class="metric-unit-tag">hrs/d</span>
+                                </div>
+                            </div>
+                            <div class="metric-block-item">
+                                <span class="metric-label">Estimated Finish</span>
+                                <span class="metric-value-small" id="val-est-finish">-</span>
+                            </div>
+                            <div class="metric-block-item progress-block-span">
+                                <span class="metric-label">Task Completion %</span>
+                                <div class="progress-linear-row">
+                                    <span class="metric-value-large" id="val-completion-percentage">0%</span>
+                                    <div class="progress-track-wrapper">
+                                        <div id="linear-score-bar" class="progress-fill-bar" style="width: 0%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="premium-card score-radial-card">
+                        <h3 class="card-sub-title text-center">Guardian Score</h3>
+                        <div class="radial-progress-wrapper">
+                            <svg class="radial-progress-svg" viewBox="0 0 100 100">
+                                <circle class="radial-bg-track" cx="50" cy="50" r="42"></circle>
+                                <circle id="radial-score-indicator" class="radial-fill-indicator" cx="50" cy="50" r="42" stroke-dasharray="264" stroke-dashoffset="264"></circle>
+                            </svg>
+                            <div class="radial-score-content">
+                                <span class="score-display-number" id="val-guardian-score">0</span>
+                                <span class="score-display-max">/100</span>
+                                <span class="score-evaluation-label" id="val-guardian-label">Analyzing</span>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+
+                <div class="dashboard-split-row">
+                    <section class="premium-card">
+                        <h3 class="card-sub-title">Urgency Assessment</h3>
+                        <p id="ai-priority" class="clean-paragraph-text">Analyzing critical infrastructure metrics...</p>
+                        
+                        <div id="guardian-alert-box" class="alert-callout-container hidden">
+                            <span class="alert-icon">⚠️</span>
+                            <p id="ai-guardian-alert" class="alert-text"></p>
+                        </div>
+                    </section>
+
+                    <section class="premium-card">
+                        <h3 class="card-sub-title">Milestone Tracks</h3>
+                        <div class="milestone-list-stack">
+                            <div class="milestone-item">
+                                <span class="milestone-flag">Today's Objective</span>
+                                <p id="ai-today-goal" class="milestone-desc">-</p>
+                            </div>
+                            <div class="milestone-item">
+                                <span class="milestone-flag">Tomorrow's Core</span>
+                                <p id="ai-tomorrow-goal" class="milestone-desc">-</p>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+
+                <div class="dashboard-split-row dynamic-layout-split">
+                    <section class="premium-card">
+                        <h3 class="card-sub-title">Smart Operational Timeline</h3>
+                        <div class="timeline-linear-wrapper" id="timeline-container">
+                            </div>
+                    </section>
+
+                    <section class="premium-card">
+                        <h3 class="card-sub-title">Action Execution Checklist</h3>
+                        <div class="checklist-linear-stack" id="checklist-container">
+                            </div>
+                        <div class="checklist-summary-footer">
+                            <span class="footer-status-label">Status Loop:</span>
+                            <strong id="checklist-completion-ratio" class="ratio-highlight">0/0 (0%)</strong>
+                        </div>
+                    </section>
+                </div>
+
+                <div class="dashboard-split-row contextual-insights-row">
+                    <section class="premium-card contextual-card">
+                        <span class="context-label">Efficiency Directive</span>
+                        <p id="ai-productivity-tip" class="context-body">-</p>
+                    </section>
+
+                    <section class="premium-card contextual-card">
+                        <span class="context-label">Focus Core</span>
+                        <p id="ai-motivation" class="context-body motivation-line">-</p>
+                    </section>
+                </div>
+
+            </main>
+        </div>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>
